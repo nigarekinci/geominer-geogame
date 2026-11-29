@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoMiner: Subsurface GIS Cave</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- OYUN ONCESI INTRO EKRANI -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-card">
+            <svg width="104" height="104" viewBox="0 0 64 64">
+                <path d="M16 26 C16 14, 48 14, 48 26 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
+                <rect x="12" y="25" width="40" height="5" rx="2" fill="#0369a1" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="32" cy="18" r="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                <polygon points="38,15 62,6 62,30 38,21" fill="rgba(254, 240, 138, 0.35)"/>
+                <rect x="20" y="30" width="24" height="16" rx="4" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="27" cy="36" r="2" fill="#0f172a"/>
+                <circle cx="37" cy="36" r="2" fill="#0f172a"/>
+                <polygon points="32,44 42,52 32,62 22,52" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+            </svg>
+            <h1 class="intro-title">GEM MINER: GEO-EXPEDITION</h1>
+            <p class="intro-subtitle">Subsurface Spatial Excavation &amp; Geomatics Game</p>
+
+            <div class="intro-rules">
+                <h3>HOW TO PLAY &amp; MISSION BRIEFING</h3>
+                <ul>
+                    <li><strong>Movement &amp; Digging:</strong> Use <b>Arrow Keys</b>, <b>W A S D</b>, or the on-screen D-Pad to dig through underground soil layers on real-world coordinates.</li>
+                    <li><strong>Collect Gems:</strong> Extract <b>Diamond (+150)</b>, <b>Gold (+100)</b>, <b>Ruby (+80)</b>, and <b>Fossils (+60)</b> within the 60-second timer!</li>
+                    <li><strong>Beware of Granite Rocks:</strong> Solid boulders block your path and damage your pickaxe (<b>-1 Life</b>).</li>
+                    <li><strong>Geophysical Sonar:</strong> Spend <b>15 pts</b> to highlight hidden Diamond veins for 2 seconds.</li>
+                </ul>
+            </div>
+
+            <button type="button" id="intro-start-btn" class="intro-btn">ENTER THE CAVE &amp; START DIGGING</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>GeoMiner: Subsurface GIS Cave</h1>
+            <p>Navigate the underground spatial grid using <strong>WASD / Arrow Keys</strong> to excavate gems before time expires!</p>
+        </header>
+
+        <div class="hud">
+            <div class="hud-box">Time: <span id="timer">60</span>s</div>
+            <div class="hud-box">Score: <span id="score">0</span></div>
+            <div class="hud-box">Pickaxe Lives: <span id="lives">3</span></div>
+            <div class="hud-box">High Score: <span id="high-score">0</span></div>
+        </div>
+
+        <div class="mission-box" id="mission-box">
+            Press <strong>"New Cave Sector"</strong> or use <strong>WASD / Arrows</strong> to start digging!
+        </div>
+
+        <div class="controls">
+            <button type="button" id="start-btn">New Cave Sector</button>
+            <button type="button" id="radar-btn" disabled>Geophysical Sonar (-15 pts)</button>
+            <button type="button" id="help-btn">Show Instructions</button>
+        </div>
+
+        <div class="main-grid">
+            <div class="cave-frame">
+                <div id="map"></div>
+            </div>
+
+            <div class="side-panel">
+                <div class="chart-box">
+                    <h3>Extracted Mineral Analytics</h3>
+                    <p class="chart-desc">Live count of excavated resources (Chart.js)</p>
+                    <canvas id="mineralChart"></canvas>
+                </div>
+
+                <div class="dpad-container">
+                    <p class="dpad-title">Dig Controls (WASD / Arrows)</p>
+                    <div class="dpad">
+                        <div></div>
+                        <button type="button" class="dir-btn" data-dir="UP">UP</button>
+                        <div></div>
+                        <button type="button" class="dir-btn" data-dir="LEFT">LEFT</button>
+                        <button type="button" class="dir-btn" data-dir="DOWN">DOWN</button>
+                        <button type="button" class="dir-btn" data-dir="RIGHT">RIGHT</button>
+                    </div>
+                    <div class="legend-strip">
+                        <span>Diamond +150</span>
+                        <span>Gold +100</span>
+                        <span>Ruby +80</span>
+                        <span>Fossil +60</span>
+                        <span>Rock -1</span>
+                    </div>
+                </div>
+
+                <div class="log-box" id="feedback-log">
+                    Tip: Dig downward from the base camp and watch out for granite rocks!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
